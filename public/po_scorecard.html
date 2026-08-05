@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCT2D 2026–2027 PO Scorecard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --navy:#253972;--navy-lt:#eceef5;
+  --teal:#007475;--teal-lt:#e0f5f5;
+  --amber:#9e5d15;--amber-lt:#faf0e2;
+  --sky:#b9e2e3;--sky-lt:#f0fafb;
+  --red:#b0361f;--red-lt:#fbeae6;
+  --gray-50:#f8f8f7;--gray-100:#f0efec;--gray-200:#e4e2dc;
+  --gray-400:#9a9890;--gray-600:#6b6a64;--gray-900:#1e1e1c;
+  --radius-sm:6px;--radius-md:8px;--radius-lg:12px;
+  --font:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--gray-50);color:var(--gray-900);line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 60px}
+
+/* Topbar */
+.topbar{background:var(--navy);color:#fff;padding:16px 0}
+.topbar-inner{max-width:920px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.tb-brand{display:flex;align-items:center;gap:12px}
+.tb-logo{width:40px;height:40px;border-radius:var(--radius-md);background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;letter-spacing:.02em}
+.tb-collab{font-size:11px;opacity:.72;letter-spacing:.02em}
+.tb-title{font-size:17px;font-weight:600;margin-top:1px}
+.tb-meta{text-align:right;font-size:11px;opacity:.85;line-height:1.6}
+.tb-meta strong{font-weight:600;opacity:1}
+
+/* Hero summary */
+.hero{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);margin-top:22px;padding:20px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.ring-wrap{position:relative;width:132px;height:132px;flex-shrink:0}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-score{font-size:30px;font-weight:700;color:var(--navy);line-height:1}
+.ring-max{font-size:12px;color:var(--gray-400);font-weight:500;margin-top:1px}
+.ring-pct{font-size:11px;color:var(--teal);font-weight:600;margin-top:3px}
+.hero-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.hcard{border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:12px 14px;background:var(--gray-50)}
+.hcard-lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--gray-400);display:flex;align-items:center;gap:5px}
+.hcard-lbl i{font-size:13px}
+.hcard-val{font-size:20px;font-weight:700;color:var(--navy);margin-top:4px;line-height:1.1}
+.hcard-sub{font-size:11px;color:var(--gray-600);margin-top:2px}
+.hcard.hcard-amber{background:var(--amber-lt);border-color:var(--amber)}
+.hcard.hcard-amber .hcard-val{color:var(--amber)}
+.hcard.hcard-gate-ok{background:var(--teal-lt);border-color:var(--teal)}
+.hcard.hcard-gate-ok .hcard-val{color:#005c5d;font-size:15px}
+.hcard.hcard-gate-fail{background:var(--red-lt);border-color:var(--red)}
+.hcard.hcard-gate-fail .hcard-val{color:var(--red);font-size:15px}
+
+/* Gate warning banner */
+.gate-banner{display:none;align-items:flex-start;gap:10px;margin-top:16px;padding:12px 15px;background:var(--red-lt);border:1px solid var(--red);border-radius:var(--radius-md);color:var(--red);font-size:12.5px;line-height:1.5}
+.gate-banner.show{display:flex}
+.gate-banner i{font-size:17px;flex-shrink:0;margin-top:1px}
+.gate-banner strong{font-weight:600}
+
+/* Section head */
+.sec-head{display:flex;align-items:center;gap:8px;margin:26px 0 10px}
+.sec-head i{font-size:16px;color:var(--navy)}
+.sec-title{font-size:13px;font-weight:600;color:var(--gray-900)}
+.sec-sub{font-size:12px;color:var(--gray-400);margin-left:auto;font-weight:500}
+
+/* Measure cards */
+.mcard{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);margin-bottom:8px;overflow:hidden}
+.mcard.mc-extra{border-style:dashed;border-color:var(--amber);background:linear-gradient(0deg,var(--amber-lt),#fff)}
+.mrow{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto 20px;gap:12px;align-items:center;padding:13px 15px;cursor:pointer;transition:background .12s}
+.mrow:hover{background:var(--navy-lt)}
+.mc-extra .mrow:hover{background:var(--amber-lt)}
+.mnum{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.mc-extra .mnum{background:var(--amber);font-size:13px}
+.minfo{min-width:0}
+.mname{font-size:13px;font-weight:600;color:var(--gray-900);line-height:1.3}
+.mmeta{font-size:11px;color:var(--gray-400);margin-top:2px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.mweight{font-weight:600;color:var(--gray-600)}
+.mgate-tag{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--red);background:var(--red-lt);border:.5px solid var(--red);padding:1px 6px;border-radius:20px}
+.mscore{text-align:right;white-space:nowrap}
+.mscore-pts{font-size:17px;font-weight:700}
+.mscore-max{font-size:11px;color:var(--gray-400)}
+.mdot{width:11px;height:11px;border-radius:50%;flex-shrink:0}
+.mdot-full{background:var(--teal)}
+.mdot-part{background:var(--amber)}
+.mdot-none{background:var(--gray-200);border:1px solid var(--gray-400)}
+.mchev{font-size:17px;color:var(--gray-400);transition:transform .15s}
+.mcard.open .mchev{transform:rotate(180deg)}
+.mdetail{display:none;padding:2px 15px 16px 55px;background:var(--navy-lt)}
+.mc-extra .mdetail{background:transparent}
+.mcard.open .mdetail{display:block;padding-top:12px}
+.mdesc{font-size:12.5px;color:var(--gray-600);line-height:1.6;margin-bottom:12px}
+.tiers-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gray-400);margin-bottom:7px}
+.tiers{display:flex;flex-direction:column;gap:5px}
+.tier{display:flex;align-items:center;gap:11px;padding:8px 11px;border:1px solid var(--gray-200);border-radius:var(--radius-sm);background:#fff;cursor:pointer;transition:all .12s;font-family:var(--font);text-align:left;width:100%}
+.tier:hover{border-color:rgba(37,57,114,.35);background:var(--navy-lt)}
+.tier.sel{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);background:var(--navy-lt)}
+.tier-pts{width:34px;flex-shrink:0;font-size:14px;font-weight:700;text-align:center}
+.tier-l{flex:1;font-size:12.5px;color:var(--gray-900);min-width:0}
+.tier-check{font-size:15px;color:var(--navy);opacity:0;flex-shrink:0}
+.tier.sel .tier-check{opacity:1}
+
+/* Reward + notes panel */
+.panel{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:16px 18px;margin-top:8px}
+.panel h3{font-size:13px;font-weight:600;color:var(--gray-900);display:flex;align-items:center;gap:7px;margin-bottom:4px}
+.panel h3 i{font-size:15px;color:var(--navy)}
+.panel-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--gray-100);font-size:12.5px}
+.panel-row:last-child{border-bottom:none}
+.panel-row .pr-lbl{color:var(--gray-600)}
+.panel-row .pr-val{font-weight:600;color:var(--gray-900);white-space:nowrap}
+.panel-note{font-size:11.5px;color:var(--gray-600);line-height:1.6;margin-top:10px;padding-top:10px;border-top:1px dashed var(--gray-200)}
+.footer{font-size:11px;color:var(--gray-400);line-height:1.6;margin-top:22px;text-align:center}
+@media(max-width:640px){
+  .hero{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .hero-cards{width:100%}
+  .mrow{grid-template-columns:26px minmax(0,1fr) auto 16px}
+  .mdot{display:none}
+  .mdetail{padding-left:20px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-brand">
+      <div class="tb-logo">MCT2D</div>
+      <div>
+        <div class="tb-collab">Michigan Collaborative for Type 2 Diabetes · CQI</div>
+        <div class="tb-title">2026–2027 PO Scorecard</div>
+      </div>
+    </div>
+    <div class="tb-meta">
+      <div><strong>Measurement period:</strong> Jul 1, 2026 – Aug 31, 2027</div>
+      <div>PGIP reward dates: Fixed Jul 2028 · Variable Jan 2029</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- Hero summary -->
+  <div class="hero">
+    <div class="ring-wrap">
+      <svg width="132" height="132" viewBox="0 0 132 132">
+        <circle cx="66" cy="66" r="52" fill="none" stroke="var(--gray-100)" stroke-width="12"/>
+        <circle id="ring-fg" cx="66" cy="66" r="52" fill="none" stroke="var(--teal)" stroke-width="12"
+          stroke-linecap="round" transform="rotate(-90 66 66)" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+      </svg>
+      <div class="ring-center">
+        <div class="ring-score" id="ring-score">0</div>
+        <div class="ring-max">of 100 pts</div>
+        <div class="ring-pct" id="ring-pct">0%</div>
+      </div>
+    </div>
+    <div class="hero-cards" id="hero-cards"></div>
+  </div>
+
+  <div class="gate-banner" id="gate-banner">
+    <i class="ti ti-alert-triangle" aria-hidden="true"></i>
+    <div><strong>Participation gate not met.</strong> Measure 1 (PO monthly calls) is a required participation criterion. A PO that does not meet Measure 1 earns <strong>$0 reward</strong> regardless of total points.</div>
+  </div>
+
+  <!-- Measures -->
+  <div id="measures"></div>
+
+  <!-- Reward structure -->
+  <div class="sec-head"><i class="ti ti-cash-banknote"></i><span class="sec-title">Reward structure</span></div>
+  <div class="panel">
+    <h3><i class="ti ti-award"></i>PGIP PO reward</h3>
+    <div class="panel-row"><span class="pr-lbl">Total points earned</span><span class="pr-val" id="rw-pts">0 / 100</span></div>
+    <div class="panel-row"><span class="pr-lbl">Percentage score earned</span><span class="pr-val" id="rw-pct">0%</span></div>
+    <div class="panel-row"><span class="pr-lbl">Maximum possible fixed reward</span><span class="pr-val">$90,000</span></div>
+    <div class="panel-row"><span class="pr-lbl">Projected fixed reward <span style="color:var(--gray-400)">(paid Jul 2028)</span></span><span class="pr-val" id="rw-fixed">$0</span></div>
+    <div class="panel-row"><span class="pr-lbl">Variable reward <span style="color:var(--gray-400)">(paid Jan 2029)</span></span><span class="pr-val">Per participating practitioner</span></div>
+    <div class="panel-note" id="rw-note"></div>
+  </div>
+
+  <div class="footer">
+    Source: MCT2D 2026–2027 PO Scorecard (Continuing PO), workbook dated 7/31/2026. Eight scored measures total 100 points; Measure 9 is 5 points of extra credit above the 100. Scores below are illustrative — select a tier on any measure to model the total and projected reward.
+  </div>
+</div>
+
+<script>
+/* ══════════ 2026–2027 PO SCORECARD DATA (from the attached workbook) ══════════ */
+const GROUPS=[
+  {title:'Meetings & attendance', icon:'ti-calendar-event', sub:'Measures 1–3'},
+  {title:'Engagement & feedback', icon:'ti-users-group',   sub:'Measures 4–6'},
+  {title:'Performance metrics',   icon:'ti-chart-line',      sub:'Measures 7–8'},
+];
+const MEASURES=[
+  {n:1,g:0,wt:0.10,pts:10,gate:true,name:'Attend PO monthly calls hosted by MCT2D',
+   desc:'MCT2D hosts monthly calls with two attendance options each month (no calls in April, September, or October due to collaborative/regional meetings). If calls are canceled on an ad hoc basis, the attendance requirement is adjusted. One participant per PO is required. This is a participation-gate measure — a PO that does not meet it earns $0 reward.',
+   tiers:[{p:10,l:'7–9 meetings'},{p:7,l:'5–6 meetings'},{p:4,l:'3–4 meetings'},{p:0,l:'0–2 meetings'}], earned:7},
+  {n:2,g:0,wt:0.10,pts:10,name:'Attend the MCT2D small-group PO discussion',
+   desc:'MCT2D creates small groups of similar POs and convenes a discussion amongst the group. MCT2D provides general topics and facilitation, but the calls are discussion-based and led by the POs. Points require attendance and active participation — camera on and contributing to the conversation. One participant per PO is required.',
+   tiers:[{p:10,l:'Attendance with active participation'},{p:0,l:'No attendance or no participation'}], earned:10},
+  {n:3,g:0,wt:0.10,pts:10,name:'Attend the 2027 in-person collaborative-wide meeting',
+   desc:'Attendance is required by a PO Administrative Contact (the PO admin lead or PO primary contact) and the PO Clinical Champion. Presenting at the collaborative-wide meeting is required if the PO is asked to present.',
+   tiers:[{p:10,l:'Attends'},{p:0,l:'No attendance'}], earned:0},
+  {n:4,g:1,wt:0.10,pts:10,name:'Participate in an MCT2D workgroup',
+   desc:'Participate in one of the following MCT2D workgroups: Steering Committee, EMR Workgroup, Health Advocacy Workgroup, or Research Committee.',
+   tiers:[{p:10,l:'Participates in a workgroup and attends 75%+ of meetings'},{p:5,l:'Participates in a workgroup and attends 50% of meetings'},{p:0,l:'Does not participate or attends fewer than 50% of meetings'}], earned:5},
+  {n:5,g:1,wt:0.10,pts:10,name:'Participate in an MCT2D focus group or 1:1 feedback session',
+   desc:'Participate in either an MCT2D focus group or a one-on-one feedback session to give input on projects MCT2D is working on (e.g., dashboards, admin portal).',
+   tiers:[{p:10,l:'Participates in one of the two focus groups'},{p:0,l:'Does not participate in the focus group'}], earned:10},
+  {n:6,g:1,wt:0.10,pts:10,name:'Host a clinical-champion meeting across all practices',
+   desc:"Host at least one meeting with all clinical champions across all participating practices (primary care, endocrinology, and nephrology as applicable to your PO's enrollment) to discuss the performance measures, the changes practices are incorporating to meet them, the support the PO and MCT2D can provide, and MCT2D requirements and upcoming events. To receive credit, send MCT2D the meeting date and time and the meeting agenda after it occurs.",
+   tiers:[{p:10,l:'Meeting conducted and materials shared'},{p:0,l:'No meeting conducted / materials not shared'}], earned:10},
+  {n:7,g:2,wt:0.20,pts:20,name:'Meet the PCP uACR testing performance target',
+   desc:'Points are based on the percentage of practices in the PO that meet the 10% improvement target on their baseline uACR screening rate. Measurement year: 7/1/2025 – 8/31/2026.',
+   tiers:[{p:20,l:'80–100% of practices met target'},{p:15,l:'60–79% of practices met target'},{p:10,l:'40–59% of practices met target'},{p:5,l:'20–39% of practices met target'},{p:0,l:'PO did not meet the target'}], earned:15},
+  {n:8,g:2,wt:0.20,pts:20,name:'Meet the uncontrolled-A1C performance target',
+   desc:'Points are based on the percentage of practices in the PO meeting the MCT2D target rates for A1C < 8 (commercial) and A1C ≤ 9 (Medicare) for the performance year (target rates to be released November 2026). Measurement year: 1/1/2027 – 12/31/2028.',
+   tiers:[{p:20,l:'80–100% of practices met target'},{p:15,l:'60–79% of practices met target'},{p:10,l:'40–59% of practices met target'},{p:5,l:'20–39% of practices met target'},{p:0,l:'PO did not meet the target'}], earned:0},
+];
+const EXTRA={n:9,pts:5,name:'Report last 4 digits of patient SSN for APS records (extra credit)',
+  desc:'Extra credit: report the last four digits of the patient Social Security number for APS records submitted to MiHIN. These points are awarded in addition to the 100-point scorecard.',
+  tiers:[{p:5,l:'95–100% of records include the last 4 SSN'},{p:4,l:'90–94.99% of records'},{p:3,l:'85–89.99% of records'},{p:2,l:'80–84.99% of records'},{p:1,l:'75–79.99% of records'},{p:0,l:'Less than 74.99% of records'}], earned:4};
+
+const MAX_FIXED=90000;
+const RING_C=326.7;
+
+/* ══════════ HELPERS ══════════ */
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function tierColor(p,max){return p>=max?'var(--teal)':p>0?'var(--amber)':'#9a9890';}
+function dotCls(e,max){return e>=max?'mdot-full':e>0?'mdot-part':'mdot-none';}
+function scoredTotal(){return MEASURES.reduce((a,m)=>a+m.earned,0);}
+function gateMet(){return MEASURES[0].earned>0;}
+
+/* ══════════ RENDER ══════════ */
+function measureCardHtml(m,isExtra){
+  const id=isExtra?'x':m.n;
+  const max=m.pts;
+  const dot=dotCls(m.earned,max);
+  const tiers=m.tiers.map(t=>{
+    const c=tierColor(t.p,max);const sel=m.earned===t.p;
+    return `<button class="tier${sel?' sel':''}" onclick="event.stopPropagation();setEarned('${id}',${t.p})" aria-pressed="${sel}">
+      <span class="tier-pts" style="color:${c}">${t.p}</span>
+      <span class="tier-l">${t.l}</span>
+      <i class="ti ti-circle-check-filled tier-check"></i>
+    </button>`;}).join('');
+  return `<div class="mcard${isExtra?' mc-extra':''}" id="mc-${id}">
+    <div class="mrow" onclick="toggleCard('${id}')">
+      <div class="mnum">${isExtra?'+':m.n}</div>
+      <div class="minfo">
+        <div class="mname">${m.name}</div>
+        <div class="mmeta"><span class="mweight">${isExtra?'Extra credit · up to 5 pts':(Math.round(m.wt*100)+'% weight')}</span>${m.gate?'<span class="mgate-tag">Participation gate</span>':''}</div>
+      </div>
+      <div class="mscore"><span class="mscore-pts" style="color:${m.earned>0?tierColor(m.earned,max):'#9a9890'}">${m.earned}</span><span class="mscore-max">/${max}</span></div>
+      <div class="mdot ${dot}"></div>
+      <i class="ti ti-chevron-down mchev"></i>
+    </div>
+    <div class="mdetail">
+      <div class="mdesc">${m.desc}</div>
+      <div class="tiers-lbl">Point levels — select the level achieved</div>
+      <div class="tiers">${tiers}</div>
+    </div>
+  </div>`;
+}
+function renderMeasures(){
+  let html='';
+  GROUPS.forEach((g,gi)=>{
+    html+=`<div class="sec-head"><i class="ti ${g.icon}"></i><span class="sec-title">${g.title}</span><span class="sec-sub">${g.sub}</span></div>`;
+    html+=MEASURES.filter(m=>m.g===gi).map(m=>measureCardHtml(m,false)).join('');
+  });
+  html+=`<div class="sec-head"><i class="ti ti-star"></i><span class="sec-title">Extra credit</span><span class="sec-sub">Measure 9</span></div>`;
+  html+=measureCardHtml(EXTRA,true);
+  document.getElementById('measures').innerHTML=html;
+}
+function renderSummary(){
+  const total=scoredTotal();
+  const pct=total; // out of 100
+  const gate=gateMet();
+  const fixed=gate?MAX_FIXED*(pct/100):0;
+  // ring
+  document.getElementById('ring-score').textContent=total;
+  document.getElementById('ring-pct').textContent=pct+'%';
+  const ring=document.getElementById('ring-fg');
+  ring.style.strokeDashoffset=RING_C*(1-pct/100);
+  ring.style.stroke=pct>=70?'var(--teal)':pct>=45?'var(--amber)':'var(--red)';
+  // hero cards
+  document.getElementById('hero-cards').innerHTML=`
+    <div class="hcard">
+      <div class="hcard-lbl"><i class="ti ti-list-check"></i>Scored measures</div>
+      <div class="hcard-val">${total}<span style="font-size:13px;font-weight:400;color:var(--gray-400)">/100</span></div>
+      <div class="hcard-sub">8 measures · ${MEASURES.filter(m=>m.earned>=m.pts).length} at full points</div>
+    </div>
+    <div class="hcard hcard-amber">
+      <div class="hcard-lbl"><i class="ti ti-star"></i>Extra credit</div>
+      <div class="hcard-val">+${EXTRA.earned}<span style="font-size:13px;font-weight:400;color:var(--amber)">/5</span></div>
+      <div class="hcard-sub">above the 100-pt total</div>
+    </div>
+    <div class="hcard">
+      <div class="hcard-lbl"><i class="ti ti-cash"></i>Projected fixed reward</div>
+      <div class="hcard-val">${money(fixed)}</div>
+      <div class="hcard-sub">of ${money(MAX_FIXED)} max</div>
+    </div>
+    <div class="hcard ${gate?'hcard-gate-ok':'hcard-gate-fail'}">
+      <div class="hcard-lbl"><i class="ti ti-${gate?'shield-check':'shield-x'}"></i>Participation gate</div>
+      <div class="hcard-val">${gate?'Met':'Not met'}</div>
+      <div class="hcard-sub">${gate?'Measure 1 satisfied':'Measure 1 required'}</div>
+    </div>`;
+  document.getElementById('gate-banner').classList.toggle('show',!gate);
+  // reward panel
+  document.getElementById('rw-pts').textContent=`${total} / 100`;
+  document.getElementById('rw-pct').textContent=`${pct}%`;
+  document.getElementById('rw-fixed').textContent=money(fixed);
+  document.getElementById('rw-fixed').style.color=gate?'var(--teal)':'var(--red)';
+  document.getElementById('rw-note').innerHTML=gate
+    ? `The fixed reward is the maximum fixed reward (${money(MAX_FIXED)}) multiplied by the percentage score earned. Measure 1 (participation gate) is satisfied. The variable reward is paid per participating practitioner in January 2029. Extra-credit points do not increase the reward beyond 100%.`
+    : `Because Measure 1 (the participation gate) is not met, the PO earns <strong style="color:var(--red)">$0</strong> in reward this cycle regardless of total points. Meeting at least 3 monthly calls satisfies the gate.`;
+}
+function setEarned(id,pts){
+  const m=(id==='x')?EXTRA:MEASURES.find(x=>x.n===+id);
+  if(!m)return;
+  m.earned=pts;
+  // keep the card open; re-render then restore open state
+  const openIds=[...document.querySelectorAll('.mcard.open')].map(e=>e.id);
+  renderMeasures();
+  openIds.forEach(oid=>document.getElementById(oid)?.classList.add('open'));
+  renderSummary();
+}
+function toggleCard(id){document.getElementById('mc-'+id).classList.toggle('open');}
+
+/* ══════════ INIT ══════════ */
+renderMeasures();
+renderSummary();
+</script>
+</body>
+</html>
