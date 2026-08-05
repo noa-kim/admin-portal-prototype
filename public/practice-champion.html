@@ -603,6 +603,35 @@ body.customizing .ql-hide-btn{display:inline-flex}
 .sm-toggle::after{content:'';position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff;transition:transform .15s}
 .sm-chip.shown .sm-toggle::after{transform:translateX(15px)}
 
+/* Practice scorecard overview table */
+.sc-table-wrap{overflow:visible;border:1px solid var(--gray-200);border-radius:var(--radius-md);background:#fff}
+.sc-table{width:100%;border-collapse:separate;border-spacing:0;font-family:var(--font)}
+.sc-th{background:var(--gray-50);border-bottom:1px solid var(--gray-200);padding:9px 6px;vertical-align:bottom;font-weight:600}
+.sc-th-name{text-align:left;padding-left:14px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--gray-500);border-top-left-radius:var(--radius-md)}
+.sc-th-score{text-align:center;padding:9px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--gray-500);border-left:1px solid var(--gray-200);border-top-right-radius:var(--radius-md);line-height:1.25}
+.sc-th-measure{text-align:center;min-width:58px}
+.sc-th-inner{display:flex;flex-direction:column;align-items:center;gap:2px}
+.sc-th-num{font-size:9px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.04em}
+.sc-th-lbl{font-size:11.5px;font-weight:600;color:var(--gray-900);line-height:1.2}
+.sc-th-pts{font-size:9px;color:var(--gray-400);font-weight:600}
+.sc-info{width:15px;height:15px;border-radius:50%;background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;font-style:normal;cursor:pointer;margin-top:3px;line-height:1;user-select:none;transition:all .12s}
+.sc-info:hover{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.sc-td{border-bottom:1px solid var(--gray-100);padding:11px 6px;text-align:center;vertical-align:middle;transition:background .1s}
+.sc-table tbody tr:last-child .sc-td{border-bottom:none}
+.sc-table tbody tr:hover .sc-td{background:var(--navy-lt)}
+.sc-td-name{text-align:left;padding-left:14px;font-size:12px;font-weight:600;color:var(--gray-900);white-space:nowrap}
+.sc-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.sc-cell{font-size:13px;font-weight:700;white-space:nowrap}
+.sc-cell-max{font-size:10px;font-weight:500;color:var(--gray-400)}
+.sc-td-score{border-left:1px solid var(--gray-200);white-space:nowrap;padding:11px 12px;text-align:center}
+.sc-total{font-size:17px;font-weight:700;color:var(--navy)}
+.sc-total-max{font-size:11px;color:var(--gray-400);margin-right:7px}
+.sc-badge{display:inline-block;font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:20px;vertical-align:middle}
+.sc-bonus{display:inline-block;font-size:9px;font-weight:600;color:#005c5d;background:var(--teal-lt);border:.5px solid var(--teal);padding:1px 6px;border-radius:20px;margin-left:5px;vertical-align:middle}
+.sc-legend{font-size:11px;color:var(--gray-500);margin-top:10px;line-height:1.5;display:flex;align-items:flex-start;gap:6px}
+.sc-legend i{font-size:13px;color:var(--gray-400);margin-top:1px;flex-shrink:0}
+.sc-tip{width:250px}
+
 /* Per-practice LC follow-up rows */
 .lcp-row{display:flex;align-items:center;gap:11px;padding:12px 14px;border-bottom:1px solid var(--gray-100);transition:background .1s}
 .lcp-row:last-child{border-bottom:none}
@@ -847,8 +876,8 @@ body.customizing .ql-hide-btn{display:inline-flex}
       <div class="tb-div"></div>
       <div class="tb-stat">
         <div class="tb-stat-lbl">VBR year ends</div>
-        <div class="tb-stat-val" style="font-size:15px;padding-top:2px">Jul 1, 2026</div>
-        <div class="tb-stat-sub">56 days remaining</div>
+        <div class="tb-stat-val" style="font-size:15px;padding-top:2px">Jun 15, 2027</div>
+        <div class="tb-stat-sub">2027 PCP VBR</div>
       </div>
     </div>
   </div>
@@ -857,10 +886,10 @@ body.customizing .ql-hide-btn{display:inline-flex}
   <div class="scorebar" id="scorebar">
     <span class="sbl">My practice scorecard progress
       <span class="tip-anchor"><i class="tip-icon ti-teal" tabindex="0" onmouseenter="st('t-prog')" onmouseleave="ht('t-prog')" onfocus="st('t-prog')" onblur="ht('t-prog')">?</i>
-      <div class="tooltip" id="t-prog"><div class="tip-ttl">Practice scorecard · 100 pts</div>Regional meetings (25) · Physician LC requirement (20) · Practice census survey (5) · Practice LC requirement (25) · HEDIS A1c target (25). Shown per practice you represent.</div></span>
+      <div class="tooltip" id="t-prog"><div class="tip-ttl">Practice scorecard · 100 pts</div>Fall regional meeting (10) · Spring regional meeting (10) · uACR reflection survey (5) · Physician LC (15) · Practice LC (10) · Patient statin surveys (15) · uACR screening improvement (35). Shown per practice you represent.</div></span>
     </span>
     <div id="scorebar-practices" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"></div>
-    <span class="sb-period" id="sb-period">Measurement period: Sep 1, 2025 – Jul 1, 2026</span>
+    <span class="sb-period" id="sb-period">Measurement period: Sep 1, 2026 – Jun 15, 2027</span>
   </div>
 
   <div class="view-tabs" id="view-tabs">
@@ -1053,7 +1082,7 @@ const PRACTICES = [
   {
     id:'lakeside', name:'Lakeside Family Medicine', color:PRAC_COLORS[0],
     regionalSpring:'registered', regionalFall:'not_started',
-    practiceLC:'none', census:'complete', a1cMet:false,
+    m1_fall:'attended', m2_spring:'none', m3_survey:'complete', m5_practice_lc:'none', m6_statin:3, m7_uacr:6.2,
     physicians:[
       {n:'Dr. Helen Frost',  s:'complete', act:{name:'Attended a live Learning Community webinar', completed:'2026-03-12', noted:'2026-03-12', cme:'1.0 CME', via:'Auto-recorded from live webinar attendance'}},
       {n:'Dr. Omar Haddad',  s:'complete', act:{name:'Watched a recorded Learning Community webinar', completed:'2026-02-20', noted:'2026-02-24', cme:null, via:'Self-attested, verified by coordinating center'}},
@@ -1068,7 +1097,7 @@ const PRACTICES = [
   {
     id:'harbor', name:'Harbor Primary Care', color:PRAC_COLORS[1],
     regionalSpring:'not_started', regionalFall:'not_started',
-    practiceLC:'complete', census:'complete', a1cMet:true,
+    m1_fall:'attended', m2_spring:'attended', m3_survey:'complete', m5_practice_lc:'complete', m6_statin:5, m7_uacr:8.4,
     physicians:[
       {n:'Dr. Grace Lim',    s:'complete', act:{name:'Attended a live Learning Community webinar', completed:'2026-03-08', noted:'2026-03-08', cme:'1.0 CME', via:'Auto-recorded from live webinar attendance'}},
       {n:'Dr. Paul Ndiaye',  s:'complete', act:{name:'Participating in the CGM user-experience program', completed:'2026-02-11', noted:'2026-02-16', cme:null, via:'CGM user-experience program enrollment'}},
@@ -1084,19 +1113,41 @@ const PRACTICES = [
 function physLcScore(p){
   const credited=p.physicians.filter(x=>x.s==='complete').length;
   const rate=credited/p.physicians.length*100;
-  if(rate>=90)return 20; if(rate>=80)return 15; if(rate>=70)return 10; return 0;
+  if(rate>=90)return 15; if(rate>=80)return 10; if(rate>=70)return 5; return 0;
 }
-function pracMeasures(p){
-  return [
-    {key:'regional', label:'Regional meetings', pts:25,
-      score:(p.regionalSpring==='attended'||p.regionalSpring==='registered'?(p.regionalFall==='attended'?25:13):0)},
-    {key:'phys_lc', label:'Physician LC', pts:20, score:physLcScore(p)},
-    {key:'census', label:'Census survey', pts:5, score:p.census==='complete'?5:0},
-    {key:'prac_lc', label:'Practice LC', pts:25, score:p.practiceLC==='complete'?25:0},
-    {key:'a1c', label:'HEDIS A1c', pts:25, score:p.a1cMet?25:0},
-  ];
+/* 2027 PCP VBR measures (source: 2027 Continuing Site PCP VBR workbook).
+   Seven scored measures summing to 100, plus an optional 5-pt bonus.
+   `desc` is the hover tooltip text. `score(p)` returns the practice's points. */
+const MEASURES=[
+  {n:1,key:'m1',short:'Fall regional meeting',abbr:"Fall '26 Mtg",pts:10,
+   desc:'Attend the MCT2D Fall 2026 virtual regional meeting. The practice clinical champion is required to attend; if they cannot, another clinician may attend in their place. Scoring: attended live = 10 pts; make-up quiz completed by 1/1/2027 = 3 pts; no attendance and no make-up quiz = 0.',
+   score:p=>p.m1_fall==='attended'?10:p.m1_fall==='quiz'?3:0},
+  {n:2,key:'m2',short:'Spring regional meeting',abbr:"Spring '27 Mtg",pts:10,
+   desc:'Attend the MCT2D Spring 2027 in-person regional meeting. The practice clinical champion is required to attend; if they cannot, another clinician may attend in their place. Scoring: attended in person = 10 pts; make-up quiz completed by 6/15/2027 = 3 pts; no attendance and no make-up quiz = 0.',
+   score:p=>p.m2_spring==='attended'?10:p.m2_spring==='quiz'?3:0},
+  {n:3,key:'m3',short:'uACR reflection survey',abbr:'uACR Survey',pts:5,
+   desc:'Complete the uACR Process Change Reflection Survey. Scoring: practice completes the survey by the 2/1/2027 deadline = 5 pts; not completed by the deadline = 0.',
+   score:p=>p.m3_survey==='complete'?5:0},
+  {n:4,key:'m4',short:'Physician LC requirement',abbr:'Physician LC',pts:15,
+   desc:'Meet the physician-level learning community requirement. Options include attending a live MCT2D educational webinar, viewing a recorded webinar, or providing feedback on provider-facing resources (more options may be added). Scored by the share of the practice\u2019s physicians who complete it by 6/15/2027: 90\u2013100% = 15 pts, 80\u201389% = 10, 70\u201379% = 5, below 70% = 0.',
+   score:p=>physLcScore(p)},
+  {n:5,key:'m5',short:'Practice LC requirement',abbr:'Practice LC',pts:10,
+   desc:'Meet the practice-level learning community requirement. Options include participating in a site visit, completing a survey, or giving input via a user-experience session (more options may be added). Scoring: completed by 6/15/2027 = 10 pts; not completed = 0.',
+   score:p=>p.m5_practice_lc==='complete'?10:0},
+  {n:6,key:'m6',short:'Patient statin surveys',abbr:'Patient Statin Survey',pts:15,
+   desc:'Distribute and collect patient surveys on statin use to inform future MCT2D performance-measure development and resource creation. Scoring: 5 surveys submitted by 12/15/2026 = 15 pts; 3\u20134 surveys = 7 pts; 2 or fewer = 0.',
+   score:p=>p.m6_statin>=5?15:p.m6_statin>=3?7:0},
+  {n:7,key:'m7',short:'uACR screening improvement',abbr:'uACR Performance Measure',pts:35,
+   desc:'Achieve a 10% absolute improvement over the practice baseline urine albumin-creatinine ratio (uACR) screening rate, up to a rate of 90% (measurement period 7/1/2025\u20138/31/2026). Scoring: 10%+ improvement = 35 pts; 7.5\u20139.99% = 30; 5\u20137.49% = 25; 2.5\u20134.99% = 20; below 2.5% = 0.',
+   score:p=>{const v=p.m7_uacr;return v>=10?35:v>=7.5?30:v>=5?25:v>=2.5?20:0;}},
+];
+/* Optional bonus: practice-LC done AND 90-100% physician LC done by 1/1/2027 → +5 (capped at 100). */
+function bonusEligible(p){
+  const rate=p.physicians.filter(x=>x.s==='complete').length/p.physicians.length*100;
+  return p.m5_practice_lc==='complete' && rate>=90;
 }
-function pracTotal(p){return pracMeasures(p).reduce((a,m)=>a+m.score,0);}
+function pracMeasures(p){return MEASURES.map(m=>({key:m.key,label:m.short,pts:m.pts,score:m.score(p)}));}
+function pracTotal(p){return MEASURES.reduce((a,m)=>a+m.score(p),0);}
 
 /* ══════════ NAVIGATION ══════════ */
 let activeView='home';
@@ -1237,7 +1288,7 @@ function renderContext(){
 function totals(){
   let physTotal=0,physDone=0,physNone=0,physPending=0,pending=0;
   PRACTICES.forEach(p=>p.physicians.forEach(x=>{physTotal++;if(x.s==='complete')physDone++;else if(x.s==='pending'){physPending++;pending++;}else physNone++;}));
-  const pracLcDone=PRACTICES.filter(p=>p.practiceLC==='complete').length;
+  const pracLcDone=PRACTICES.filter(p=>p.m5_practice_lc==='complete').length;
   const regReg=PRACTICES.filter(p=>p.regionalSpring==='registered'||p.regionalSpring==='attended').length;
   const avg=Math.round(PRACTICES.reduce((a,p)=>a+pracTotal(p),0)/PRACTICES.length);
   return {physTotal,physDone,physNone,physPending,pending,pracLcDone,regReg,avg};
@@ -1284,11 +1335,16 @@ function buildActionGroups(){
   // Personal champion responsibilities
   const me=[];
   PRACTICES.forEach(p=>{
-    if(!(p.regionalSpring==='registered'||p.regionalSpring==='attended'))
-      me.push({title:`Register & attend Spring 2026 regional meeting — ${p.name}`,measure:'Measure 1 · 25 pts',due:'2026-06-01',dueLabel:'Jun 1',scope:p.name,
-        hint:'You (or a substitute clinician) represent this practice at the in-person regional meeting. Spring + fall attendance = 25 pts.',
-        url:'https://portal.mct2d.org/portal/registrations/spring-2026-regional-meeting-registration/',actions:['copy'],
-        tip:{title:'Regional meeting (Measure 1)',body:'As clinical champion you represent your practice at the twice-yearly regional meetings. 25 pts for both spring + fall; 15 pts if one is missed but the makeup quiz is completed.'}});
+    if(p.m1_fall==='none')
+      me.push({title:`Attend the Fall 2026 virtual regional meeting — ${p.name}`,measure:'Measure 1 · 10 pts',due:'2026-11-15',dueLabel:'Nov 15',scope:p.name,
+        hint:'You (or a substitute clinician) represent this practice at the virtual regional meeting. A make-up quiz by 1/1/2027 earns partial credit.',
+        url:'https://portal.mct2d.org/portal/events/',actions:['copy'],
+        tip:{title:'Fall regional meeting (Measure 1)',body:'Attended live = 10 pts; make-up quiz by 1/1/2027 = 3 pts; otherwise 0. The clinical champion is required to attend, or send another clinician in their place.'}});
+    if(p.m2_spring==='none')
+      me.push({title:`Attend the Spring 2027 in-person regional meeting — ${p.name}`,measure:'Measure 2 · 10 pts',due:'2027-06-15',dueLabel:'Jun 15',scope:p.name,
+        hint:'You (or a substitute clinician) represent this practice at the in-person regional meeting. A make-up quiz by 6/15/2027 earns partial credit.',
+        url:'https://portal.mct2d.org/portal/registrations/',actions:['copy'],
+        tip:{title:'Spring regional meeting (Measure 2)',body:'Attended in person = 10 pts; make-up quiz by 6/15/2027 = 3 pts; otherwise 0. The clinical champion is required to attend, or send another clinician in their place.'}});
   });
   me.push({title:'Complete clinical champion trainings (CGM, medication, low-carb)',measure:'Year 1 requirement',due:'2026-07-01',dueLabel:'Jul 1',scope:'You',incomplete:1,total:3,
     hint:'2 of 3 recorded trainings done. ~6 hours total, CME offered. Required in your first year as champion.',
@@ -1309,21 +1365,26 @@ function buildActionGroups(){
     const items=[];
     const incompletePhys=p.physicians.filter(x=>x.s!=='complete').length;
     if(incompletePhys>0)
-      items.push({title:'Follow up with physicians on their LC requirement',measure:'Measure 2 · 20 pts',due:'2026-07-01',dueLabel:'Jul 1',scope:p.name,incomplete:incompletePhys,total:p.physicians.length,
-        hint:`${incompletePhys} of ${p.physicians.length} physicians still need to complete. Options: live webinar, recorded event, tool feedback, or CGM challenge.`,
+      items.push({title:'Follow up with physicians on their LC requirement',measure:'Measure 4 · 15 pts',due:'2027-06-15',dueLabel:'Jun 15',scope:p.name,incomplete:incompletePhys,total:p.physicians.length,
+        hint:`${incompletePhys} of ${p.physicians.length} physicians still need to complete. Options: live webinar, recorded webinar, or provider-facing tool feedback.`,
         url:'#physicians',isPhysRoster:true,actions:['remind','export'],
-        tip:{title:'Physician LC (Measure 2)',body:'Scored by completion rate: 20 pts = 90–100%, 15 = 80–89%, 10 = 70–79%, 0 = <70%. Following up with physicians to complete this is a core champion responsibility.'}});
-    if(p.practiceLC!=='complete')
-      items.push({title:'Complete a practice-level LC activity',measure:'Measure 4 · 25 pts',due:'2026-07-01',dueLabel:'Jul 1',scope:p.name,
-        hint:'Options: host a site visit, attend the low-carb workshop, give input via a user-experience session, and others.',
+        tip:{title:'Physician LC (Measure 4)',body:'Scored by completion rate: 15 pts = 90–100%, 10 = 80–89%, 5 = 70–79%, 0 = <70%. Following up with physicians to complete this is a core champion responsibility.'}});
+    if(p.m5_practice_lc!=='complete')
+      items.push({title:'Complete a practice-level LC activity',measure:'Measure 5 · 10 pts',due:'2027-06-15',dueLabel:'Jun 15',scope:p.name,
+        hint:'Options: host a site visit, complete a survey, or give input via a user-experience session.',
         url:'https://portal.mct2d.org/portal/events/learning-community',actions:['copy'],
-        tip:{title:'Practice LC (Measure 4)',body:'25 pts if completed by Jul 1, 0 pts otherwise. You ensure your practice has met this requirement.'}});
-    if(!p.a1cMet)
-      items.push({title:'HEDIS A1c performance target',measure:'Measure 5 · 25 pts',due:'2026-07-01',dueLabel:'Jul 1',scope:p.name,
-        hint:'This practice hasn\'t met the 74.45% commercial / 91% Medicare benchmark yet. Review the A1c report and rally the care team.',
-        url:'https://portal.mct2d.org/po-reports/a1c-data',actions:['share'],
-        tip:{title:'HEDIS A1c (Measure 5)',body:'Determined at year-end from claims data. As champion you can review the practice A1c report and encourage the team on guideline-directed prescribing.'}});
-    groups.push({id:p.id,kind:'practice',practice:p,label:p.name,sublabel:`${TYPE_LABEL[CHAMPION.type]} practice scorecard`,period:`${pracTotal(p)}/100 pts · Sep 2025 – Jul 2026`,count:items.length,items});
+        tip:{title:'Practice LC (Measure 5)',body:'10 pts if completed by 6/15/2027, 0 pts otherwise. You ensure your practice has met this requirement.'}});
+    if(p.m6_statin<5)
+      items.push({title:'Distribute & collect patient statin surveys',measure:'Measure 6 · 15 pts',due:'2026-12-15',dueLabel:'Dec 15',scope:p.name,incomplete:Math.max(0,5-p.m6_statin),total:5,
+        hint:`${p.m6_statin} of 5 surveys submitted. 5 surveys = 15 pts; 3–4 = 7 pts; 2 or fewer = 0. Due 12/15/2026.`,
+        url:'https://portal.mct2d.org/portal/tasks',actions:['copy'],
+        tip:{title:'Patient statin surveys (Measure 6)',body:'Distribute and collect patient surveys on statin use to inform future MCT2D measures. 5 surveys by 12/15/2026 = 15 pts; 3–4 = 7; ≤2 = 0.'}});
+    if(p.m7_uacr<10)
+      items.push({title:'Improve uACR screening rate',measure:'Measure 7 · 35 pts',due:'2026-08-31',dueLabel:'Aug 31',scope:p.name,
+        hint:`Currently +${p.m7_uacr}% over baseline. Reaching a 10% absolute improvement (up to a 90% rate) earns the full 35 pts. Review the uACR report with the care team.`,
+        url:'https://portal.mct2d.org/po-reports/',actions:['share'],
+        tip:{title:'uACR screening improvement (Measure 7)',body:'10%+ absolute improvement over baseline = 35 pts; 7.5–9.99% = 30; 5–7.49% = 25; 2.5–4.99% = 20; <2.5% = 0. Measurement period 7/1/2025–8/31/2026.'}});
+    groups.push({id:p.id,kind:'practice',practice:p,label:p.name,sublabel:`${TYPE_LABEL[CHAMPION.type]} practice scorecard`,period:`${pracTotal(p)}/100 pts · Sep 2026 – Jun 2027`,count:items.length,items});
   });
   return groups;
 }
@@ -1477,25 +1538,38 @@ function renderPendingList(){
 }
 
 /* ══════════ SCORECARDS VIEW ══════════ */
+function scoreColor(score,pts){return score>=pts?'var(--teal)':score>0?'var(--amber)':'#9a9890';}
 function renderScorecards(){
-  document.getElementById('scorecards-body').innerHTML=PRACTICES.map(p=>{
-    const ms=pracMeasures(p), t=pracTotal(p), tb=tBadge(t,100);
-    const rows=ms.map(m=>{
-      const pct=Math.round(m.score/m.pts*100);
-      const dCls=m.score>=m.pts?'dot-full':m.score>0?'dot-part':'dot-none';
-      return `<div class="measure-card"><div class="mc-row" style="cursor:default">
-        <div class="mc-num" style="background:${p.color}">${m.pts}</div>
-        <div class="mc-info"><div class="mc-name">${m.label}</div><div class="mc-wt">${m.pts} pts possible</div></div>
-        <div class="mc-scored"><div class="mc-pts" style="color:${m.score>0?'var(--teal)':'#9a9890'}">${m.score}</div><div class="mc-max">/ ${m.pts}</div></div>
-        <div class="mc-dot ${dCls}"></div><span style="width:14px"></span>
-      </div></div>`;
-    }).join('');
-    return `<div class="sec-head sh-teal" style="margin-bottom:0;background:${p.color}">
-        <span class="sh-title"><span class="pc-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin-right:6px"></span>${p.name}</span>
-        <span class="sh-right">${t}/100 pts · <span style="font-weight:600">${tb.txt}</span></span>
-      </div>
-      <div class="sec-body" style="margin-bottom:18px">${rows}</div>`;
+  const head=`<tr>
+    <th class="sc-th sc-th-name">Practice name</th>
+    ${MEASURES.map(m=>{const pos=m.n<=2?'tl':m.n>=6?'tr':'';return `
+      <th class="sc-th sc-th-measure">
+        <div class="sc-th-inner">
+          <span class="sc-th-num">M${m.n}</span>
+          <span class="sc-th-lbl">${m.abbr}</span>
+          <span class="sc-th-pts">${m.pts} pts</span>
+          <span class="tip-anchor sc-tip-anchor"><i class="sc-info" tabindex="0" aria-label="${m.short} description" onmouseenter="st('mtt-${m.key}')" onmouseleave="ht('mtt-${m.key}')" onfocus="st('mtt-${m.key}')" onblur="ht('mtt-${m.key}')">i</i>
+            <div class="tooltip sc-tip ${pos}" id="mtt-${m.key}"><div class="tip-ttl">Measure ${m.n} · ${m.short} · ${m.pts} pts</div>${m.desc}</div>
+          </span>
+        </div>
+      </th>`;}).join('')}
+    <th class="sc-th sc-th-score">Practice<br>score</th>
+  </tr>`;
+  const rows=PRACTICES.map(p=>{
+    const t=pracTotal(p),bonus=bonusEligible(p);
+    const cells=MEASURES.map(m=>{const s=m.score(p);const c=scoreColor(s,m.pts);
+      return `<td class="sc-td"><span class="sc-cell" style="color:${c}"><span class="sc-cell-score">${s}</span><span class="sc-cell-max">/${m.pts}</span></span></td>`;}).join('');
+    return `<tr>
+      <td class="sc-td sc-td-name"><span class="sc-dot" style="background:${p.color}"></span>${p.name}</td>
+      ${cells}
+      <td class="sc-td sc-td-score"><span class="sc-total">${t}</span><span class="sc-total-max">/100</span>${bonus?`<span class="sc-bonus" title="Eligible for the optional +5 bonus point">+5 bonus</span>`:''}</td>
+    </tr>`;
   }).join('');
+  document.getElementById('scorecards-body').innerHTML=`
+    <div class="sc-table-wrap">
+      <table class="sc-table"><thead>${head}</thead><tbody>${rows}</tbody></table>
+    </div>
+    <div class="sc-legend"><i class="ti ti-info-circle"></i><span>Hover the <strong>ⓘ</strong> on any measure to see its full description and scoring. Scores reflect the 2027 PCP VBR measurement period (Sep 1, 2026 – Jun 15, 2027). A practice can earn an optional +5 bonus by completing its practice-level LC requirement and having 90–100% of physicians complete their LC requirement by 1/1/2027 (score capped at 100).</span></div>`;
 }
 
 /* ══════════ PHYSICIAN LC FOLLOW-UP (per-practice) ══════════ */
