@@ -32,7 +32,7 @@ button{font-family:var(--font)}
 .tn-brand{cursor:pointer;flex-shrink:0}
 .tn-org{font-size:10px;font-weight:600;color:var(--sky);text-transform:uppercase;letter-spacing:.1em}
 .tn-name{font-size:15px;font-weight:700;color:#fff}
-.tn-search{flex:1;max-width:460px;position:relative}
+.tn-search{flex:1;min-width:180px;max-width:460px;position:relative}
 .tn-search input{width:100%;background:rgba(255,255,255,.1);border:.5px solid rgba(185,226,227,.3);border-radius:var(--r-md);padding:8px 12px 8px 34px;color:#fff;font-size:13px;font-family:var(--font);outline:none}
 .tn-search input::placeholder{color:rgba(185,226,227,.55)}
 .tn-search input:focus{background:rgba(255,255,255,.16);border-color:var(--sky)}
@@ -1941,18 +1941,50 @@ function searchIndex(){
   Object.entries(ARTICLES).forEach(([id,a])=>idx.push({t:a.title,s:'Archived article · '+a.date,h:`#/article/${id}`,ic:'ti-article',c:SPEC.pcp,text:(a.title+' '+a.html.replace(/<[^>]+>/g,' ')).toLowerCase()}));
   DFAQ.forEach(f=>idx.push({t:f.q,s:'Data & Dashboard FAQ',h:`#/dashboard-faq/${f.id}`,ic:'ti-database-search',c:SPEC.pcp,text:(f.q+' '+f.a.replace(/<[^>]+>/g,' ')+' '+(f.upd?f.upd.html.replace(/<[^>]+>/g,' '):'')+' dashboard faq').toLowerCase()}));
   idx.push({t:'Change log',s:'All measures',h:'#/changelog',ic:'ti-history',c:SPEC.po,text:'change log revisions history versions'});
+  const strip=x=>String(x||'').replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,' ');
+  Object.entries(MEASURES).forEach(([id,m0])=>{
+    [['2025-26',m0],['2027',m0.y27?Object.assign({},m0,m0.y27):null]].forEach(([yr,m])=>{ if(!m) return;
+      const sp=SPEC[m.spec].label, yl=yr==='2027'?'2027':'2025–26';
+      const add=(k,label,ic,txt)=>idx.push({t:`${m.title} — ${label}`,s:`${sp} · ${yl}`,h:`#/m/${id}/${k}`,ic,c:SPEC[m.spec],deep:true,yr,
+        text:(m.title+' '+label+' '+strip(txt)).toLowerCase()});
+      add('def','Definition','ti-file-text',m.def.rows.map(r=>r[0]+' '+r[1]).join(' ')+' '+m.def.callouts.map(c=>c.t+' '+c.b).join(' ')+' '+m.glance.map(g=>g.join(' ')).join(' ')+' '+(m.changes||[]).join(' ')+' definition denominator numerator eligible exclusion');
+      add('calc','How it\'s calculated','ti-math-function',m.calc.steps.map(x=>x.join(' ')).join(' ')+' '+m.calc.formula+' '+m.calc.tiers.map(t=>t.cap+' '+t.rows.map(r=>r.join(' ')).join(' ')).join(' ')+' calculator calculate calculation points score goal formula');
+      add('interp','Reading your progress','ti-chart-arrows-vertical',['po','cc'].map(r=>{const x=m.interp[r];return x.headline+' '+x.look.join(' ')+' '+x.act.join(' ')+' '+Object.values(x.onTrack).join(' ')+' '+(x.tip||'');}).join(' ')+' progress on track interpret');
+      add('reports','Push reports','ti-send',m0.reports.map(r=>r.name+' '+r.label+' '+r.through+' '+(r.note||'')).join(' ')+' push progress report reports where find practice reports po reports schedule');
+      if(yr==='2025-26') add('hist','History & revisions','ti-history',m0.hist.map(h=>h.label+' '+h.title+' '+(h.detail||'')+' '+(h.why||'')).join(' ')+' history revisions changes version');
+    });
+  });
+  Object.entries(SCORECARDS).forEach(([id,sc])=>sc.rows.forEach(r=>idx.push({t:`${sc.title} — ${typeof r[0]==='number'?'M'+r[0]:r[0]} ${strip(r[1])}`,s:'Scorecard guide',h:`#/scorecard/${id}`,ic:'ti-list-check',c:SPEC[sc.spec],deep:true,text:(r[1]+' '+strip(r[3])+' scorecard measure points').toLowerCase()})));
   return idx;
 }
 let SIDX=[], sHi=-1, sRes=[];
+const STOP=new Set('a an and are as at be can do does for from how i in is it its me my of on or our should the their this to was what when where which who why will with you your find show get tell about there'.split(' '));
+const SYN={calculator:['calculat','calc'],calculate:['calculat'],report:['report'],deadline:['due','deadline'],due:['due','deadline'],score:['score','points'],points:['points','score'],kidney:['uacr'],albumin:['uacr'],cgm:['cgm','95251'],a1c:['a1c','hba1c'],hba1c:['a1c'],sugar:['a1c'],change:['chang','revis'],changes:['chang','revis'],new:['chang','2027'],faq:['faq','question']};
+function stem(w){ return w.length>4 ? w.replace(/(ations?|ing|ed|es|s)$/,'') : w; }
 function onSearch(){
-  const q=$('q').value.trim().toLowerCase(), pop=$('search-pop');
-  if(!q){pop.classList.remove('open');return;}
-  const terms=q.split(/\s+/);
-  sRes=SIDX.filter(x=>terms.every(t=>x.text.includes(t)||x.t.toLowerCase().includes(t))).slice(0,9); sHi=-1;
-  pop.classList.add('open');
-  pop.innerHTML=sRes.length?sRes.map((x,i)=>`<div class="sp-item" data-i="${i}" onmousedown="pickSearch(${i})"><div class="sp-ic" style="background:${x.c.bg};color:${x.c.color}"><i class="ti ${x.ic}"></i></div><div><div class="sp-t">${esc(x.t)}</div><div class="sp-s">${x.s}</div></div></div>`).join(''):`<div class="sp-empty">No results for “${esc(q)}”. <a href="mailto:ccteam@mct2d.org">Ask the Coordinating Center</a></div>`;
+  const raw=$('q').value.trim().toLowerCase(), pop=$('search-pop');
+  if(!raw){pop.classList.remove('open');return;}
+  let words=raw.replace(/[^a-z0-9\-–\s]/g,' ').split(/\s+/).filter(Boolean);
+  let terms=words.filter(w=>!STOP.has(w)); if(!terms.length) terms=words;
+  const groups=terms.map(t=>[...new Set([stem(t),...(SYN[t]||[])])]);
+  const scored=[];
+  SIDX.forEach(x=>{
+    const tl=x.t.toLowerCase(); let hit=0, sc=0;
+    groups.forEach(g=>{ const inT=g.some(v=>tl.includes(v)), inX=g.some(v=>x.text.includes(v)); if(inT||inX){hit++; sc+=inT?3:1;} });
+    if(hit===0) return;
+    if(groups.length>1 && hit<Math.ceil(groups.length/2)) return;
+    if(x.yr && x.yr!==specYear) sc-=0.5;
+    if(x.deep) sc-=0.25;
+    scored.push({x, rank:hit*10+sc});
+  });
+  scored.sort((a,b)=>b.rank-a.rank);
+  const seen=new Set(); sRes=[];
+  for(const r of scored){ if(seen.has(r.x.h)&&r.x.deep) continue; seen.add(r.x.h); sRes.push(r.x); if(sRes.length>=10) break; }
+  sHi=-1; pop.classList.add('open');
+  const snip=x=>{ if(!x.deep) return x.s; const v=groups.flat().find(v=>x.text.includes(v)); if(!v) return x.s; const i=x.text.indexOf(v); const t=x.text.slice(Math.max(0,i-40),i+70).trim(); return x.s+' · …'+esc(t)+'…'; };
+  pop.innerHTML=sRes.length?sRes.map((x,i)=>`<div class="sp-item" data-i="${i}" onmousedown="event.preventDefault();pickSearch(${i})"><div class="sp-ic" style="background:${x.c.bg};color:${x.c.color}"><i class="ti ${x.ic}"></i></div><div style="min-width:0"><div class="sp-t">${esc(x.t)}</div><div class="sp-s" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${snip(x)}</div></div></div>`).join(''):`<div class="sp-empty">No results for “${esc(raw)}”. Try a measure name (uACR, A1c, CGM) or a term like “denominator”. <a href="mailto:ccteam@mct2d.org">Ask the Coordinating Center</a></div>`;
 }
-function pickSearch(i){ const x=sRes[i]; if(!x)return; $('q').value=''; $('search-pop').classList.remove('open'); go(x.h); }
+function pickSearch(i){ const x=sRes[i]; if(!x)return; $('q').value=''; $('search-pop').classList.remove('open'); $('q').blur(); if(x.yr&&x.yr!==specYear) specYear=x.yr; go(x.h); }
 
 /* ════════ GLOBAL CONTROLS ════════ */
 let curId=null;
@@ -1984,6 +2016,7 @@ function init(){
   SIDX=searchIndex();
   document.querySelectorAll('#role-seg button').forEach(b=>b.classList.toggle('on',b.dataset.role===role));
   $('q').addEventListener('input',onSearch);
+  $('q').addEventListener('focus',()=>{ if($('q').value.trim()) onSearch(); });
   $('q').addEventListener('blur',()=>setTimeout(()=>$('search-pop').classList.remove('open'),150));
   $('q').addEventListener('keydown',e=>{
     if(e.key==='Escape'){$('q').value='';$('search-pop').classList.remove('open');$('q').blur();}
