@@ -115,6 +115,21 @@ body.show-flags .flag-inline{display:inline-block}
 .dc-foot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:auto}
 .dc-used{font-size:11.5px;color:var(--gray-600);display:flex;flex-wrap:wrap;gap:5px}
 .dc-arrow{margin-left:auto;color:var(--gray-400)}
+.task-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:30px}
+.task{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--border,#E3E6EC);border-radius:12px;padding:16px;cursor:pointer;font:inherit;color:inherit;min-height:44px}
+.task:hover{border-color:var(--teal)}
+.task>i{font-size:24px;color:var(--teal)}
+.task-t{display:block;font-weight:600;font-size:15px}
+.task-s{display:block;font-size:13px;color:#5B6475;margin-top:2px}
+.news{list-style:none;margin:0 0 30px;padding:0;background:#fff;border:1px solid var(--border,#E3E6EC);border-radius:12px}
+.news li+li{border-top:1px solid var(--border,#E3E6EC)}
+.news a{display:flex;gap:14px;align-items:center;padding:12px 16px;cursor:pointer;color:inherit;text-decoration:none}
+.news a:hover{background:#F6F9FB}
+.news-when{flex:0 0 120px;font-size:13px;color:#5B6475}
+.news-what{flex:1;font-weight:500}
+.linkbtn{background:none;border:none;color:var(--teal);font:inherit;font-weight:600;cursor:pointer;padding:6px 0;margin:-18px 0 26px}
+.more{font-size:14px;color:#5B6475;line-height:1.8;border-top:1px solid var(--border,#E3E6EC);padding-top:14px}
+.more a{color:var(--teal);cursor:pointer;font-weight:500}
 .collections{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:30px}
 .coll{background:#fff;border:1px solid var(--gray-200);border-radius:var(--r-md);padding:14px;cursor:pointer;display:flex;gap:11px;align-items:flex-start}
 .coll:hover{border-color:var(--navy);background:var(--navy-lt)}
@@ -410,6 +425,11 @@ details.codes summary{cursor:pointer;font-weight:600;color:var(--navy)}
   .calc-b,.ip-grid,.anatomy{grid-template-columns:1fr}
   .tn-right .role-lbl{display:none}
 }
+
+/* custom icons not in Tabler */
+.ti-kidney:before,.ti-cgm:before{content:'';display:inline-block;width:1em;height:1em;vertical-align:-.125em;background-color:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.ti-kidney:before{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9.2 4.2C5.8 3.1 3 6 3 10c0 4.3 2.6 8 5.9 7.5 1.7-.3 2.1-2 1.2-3.3-.8-1.2-.8-2.7 0-4 1.1-1.7 1.1-4.8-.9-6z%22/%3E%3Cpath d=%22M14.8 4.2C18.2 3.1 21 6 21 10c0 4.3-2.6 8-5.9 7.5-1.7-.3-2.1-2-1.2-3.3.8-1.2.8-2.7 0-4-1.1-1.7-1.1-4.8.9-6z%22/%3E%3Cpath d=%22M9.9 12.3c1.3 1 1.5 3.6 1.1 8.7M14.1 12.3c-1.3 1-1.5 3.6-1.1 8.7%22/%3E%3C/svg%3E")}
+.ti-cgm:before{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22 stroke-dasharray=%221.6 2.1%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%225.2%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%221.4%22 fill=%22%23000%22 stroke=%22none%22/%3E%3C/svg%3E")}
 </style>
 </head>
 <body>
@@ -427,7 +447,7 @@ details.codes summary{cursor:pointer;font-weight:600;color:var(--navy)}
   <div class="tn-right">
     <span class="role-lbl">Viewing as</span>
     <div class="role-seg" id="role-seg">
-      <button data-role="po" onclick="setRole('po')"><i class="ti ti-building"></i>PO</button>
+      <button data-role="po" onclick="setRole('po')"><i class="ti ti-users-group"></i>PO</button>
       <button data-role="cc" onclick="setRole('cc')"><i class="ti ti-stethoscope"></i>Practice CC</button>
     </div>
   </div>
@@ -472,7 +492,7 @@ const FLAGS = {};
 const MEASURES = {
 /* ─────────────── uACR — PCP ─────────────── */
 'uacr-pcp': {
-  title:'uACR Screening', full:'uACR Screening Performance Measure', spec:'pcp', icon:'ti-droplet',
+  title:'uACR Screening', full:'uACR Screening Performance Measure', spec:'pcp', icon:'ti-kidney',
   cohort:'Year 1 · introduced 2025–26', docId:'MCT2D-PM-UACR-PCP', version:'v12/18/2025', updated:'Dec 18, 2025',
   status:{label:'Final report released Nov 13, 2026 · adjudication Jan 2027', cls:'c-amber'},
   summary:'Share of eligible adults with type 2 diabetes who had a urine albumin-creatinine ratio (uACR) test during a 14-month window. Each practice is measured against its own baseline: the goal is a 10-point absolute improvement, up to 90%.',
@@ -579,7 +599,7 @@ const MEASURES = {
 
 /* ─────────────── HbA1c — PCP / PO ─────────────── */
 'a1c': {
-  title:'HbA1c Control', full:'HbA1c Control Performance Measure', spec:'pcp', icon:'ti-chart-dots',
+  title:'HbA1c Control', full:'HbA1c Control Performance Measure', spec:'pcp', icon:'ti-droplet',
   cohort:'Year 2 completed · moves to PO scorecard 2026–27', docId:'MCT2D-PM-A1C', version:'v02/11/2026', updated:'Feb 11, 2026',
   status:{label:'Year 2 complete · reward year in progress', cls:'c-gray'},
   summary:'Share of patients aged 18–75 with type 2 diabetes whose most recent A1c is below 8.0% (commercial) or at or below 9.0% (Medicare). Unlike uACR, the goal is a fixed rate rather than improvement over baseline.',
@@ -668,7 +688,7 @@ const MEASURES = {
 
 /* ─────────────── CGM — Endo ─────────────── */
 'cgm-endo': {
-  title:'CGM Interpretation', full:'CGM Interpretation Performance Measure', spec:'endo', icon:'ti-device-watch-heart',
+  title:'CGM Interpretation', full:'CGM Interpretation Performance Measure', spec:'endo', icon:'ti-cgm',
   cohort:'Year 1 · introduced 2025–26', docId:'MCT2D-PM-CGM-ENDO', version:'v12/18/2025', updated:'Dec 18, 2025',
   status:{label:'Final report released Nov 2026 · due to BCBSM mid-Jan 2027', cls:'c-amber'},
   summary:'Share of eligible endocrinology patients on a CGM device who had at least one CGM data interpretation claim (CPT 95251). The goal is a 5-point improvement over baseline, up to the collaborative 95th percentile (89.59%).',
@@ -729,7 +749,7 @@ const MEASURES = {
 
 /* ─────────────── uACR — Nephro ─────────────── */
 'uacr-nephro': {
-  title:'uACR Screening', full:'uACR Screening Performance Measure — Nephrology', spec:'nephro', icon:'ti-droplet',
+  title:'uACR Screening', full:'uACR Screening Performance Measure — Nephrology', spec:'nephro', icon:'ti-kidney',
   cohort:'Year 1 · introduced 2025–26', docId:'MCT2D-PM-UACR-NEPHRO', version:'v12/18/2025', updated:'Dec 18, 2025',
   status:{label:'Final report released Nov 2026 · due to BCBSM mid-Jan 2027', cls:'c-amber'},
   summary:'Same structure as the primary care uACR measure, applied to patients attributed to nephrology practices. Measured against each practice\'s own baseline.',
@@ -1090,7 +1110,7 @@ function V(m){ return (specYear==='2027' && m.y27) ? Object.assign({}, m, m.y27)
 /* ════════ SCORECARD GUIDES ════════ */
 const SCORECARDS = {
 'pcp-2027': {
-  title:'PCP Practice Scorecard 2027', spec:'pcp', icon:'ti-building-community',
+  title:'PCP Practice Scorecard 2027', spec:'pcp', icon:'ti-building-hospital',
   period:'Measurement period Sep 1, 2026 – Jun 15, 2027', source:'2027 Continuing Site PCP VBR workbook',
   intro:'Seven scored measures add up to 100 points. Practices can also earn an optional 5-point bonus (total capped at 100) by completing the practice-level LC requirement and having 90–100% of physicians complete their LC requirement by 1/1/2027.',
   vbr:true,
@@ -1105,7 +1125,7 @@ const SCORECARDS = {
   ],
 },
 'po-2627': {
-  title:'PO Scorecard 2026–27', spec:'po', icon:'ti-building',
+  title:'PO Scorecard 2026–27', spec:'po', icon:'ti-users-group',
   period:'Continuing PO · workbook dated 7/31/2026', source:'MCT2D 2026–2027 PO Scorecard (Continuing PO)',
   intro:'Eight scored measures add up to 100 points; Measure 9 is 5 points of extra credit. <b>Measure 1 is a participation gate</b>: a PO that doesn\'t meet it earns $0 regardless of total points. Maximum fixed reward is $90,000 (paid July 2028); the variable reward is paid per participating practitioner (January 2029).',
   vbr:false,
@@ -1296,7 +1316,7 @@ function pubsFor(id){ return PUBS.filter(p=>p.items.some(it=>it.tags.includes(id
 let role = 'cc';
 let showFlags = true;
 let histFilter = 'all';
-let homeFilter = 'all';
+let homeFilter = 'mine';
 let hsActive = 1;
 
 /* ════════ HELPERS ════════ */
@@ -1320,19 +1340,19 @@ function renderSidebar(active){
   $('sidebar').innerHTML=`
     <div class="sb-yr"><select aria-label="Specification year" onchange="setYear(this.value)">
       <option value="2027" ${specYear==='2027'?'selected':''}>2027 specifications (draft)</option><option value="2025-26" ${specYear==='2025-26'?'selected':''}>2025–26 specifications (final)</option></select></div>
-    ${item('#/','ti-books','Library home')}
-    ${item('#/reports','ti-send','Push report calendar')}
+    ${item('#/','ti-books','Home')}
+    ${item('#/reports','ti-calendar-event','Report calendar')}
     ${item('#/changelog','ti-history','Change log')}
     ${item('#/pubs','ti-news','Digests & newsletters',`<span class="sb-pill c-green">${PUBS.length}</span>`)}
     ${item('#/dashboard-faq','ti-database-search','Data & Dashboard FAQ')}
-    ${item('#/glossary','ti-vocabulary','Glossary & data sources')}
+    ${item('#/glossary','ti-vocabulary','Glossary')}
     <div class="sb-div"></div>
     <div class="sb-lbl">Performance measures</div>
     ${mItem('uacr-pcp')}${mItem('a1c')}${mItem('cgm-endo')}${mItem('uacr-nephro')}
     <div class="sb-div"></div>
     <div class="sb-lbl">Scorecard guides</div>
-    ${item('#/scorecard/pcp-2027','ti-building-community','PCP practice 2027','','var(--teal)')}
-    ${item('#/scorecard/po-2627','ti-building','PO 2026–27','','var(--navy)')}
+    ${item('#/scorecard/pcp-2027','ti-building-hospital','PCP practice 2027','','var(--teal)')}
+    ${item('#/scorecard/po-2627','ti-users-group','PO 2026–27','','var(--navy)')}
 
     <div class="sb-div"></div>
     <div class="sb-lbl">Related</div>
@@ -1344,63 +1364,62 @@ function renderSidebar(active){
 }
 
 /* ════════ HOME ════════ */
+const PLAIN={
+  'uacr-pcp':'Share of patients with type 2 diabetes who got a uACR test, compared with your practice\'s own starting rate.',
+  'a1c':'Share of patients whose latest A1c is in range: under 8% (commercial) or 9% or less (Medicare).',
+  'cgm-endo':'Share of patients on a CGM whose readings were reviewed and billed, compared with the practice\'s starting rate.',
+  'uacr-nephro':'The uACR testing measure, for patients seen by nephrology practices.',
+};
+
 function renderHome(){
-  const allReports=[];
-  Object.entries(MEASURES).forEach(([id,m])=>m.reports.forEach(r=>allReports.push({...r,id,m})));
-  const nextReports=allReports.filter(r=>!isPast(r.when)).sort((a,b)=>d(a.when)-d(b.when));
-
   const now=[
-    {cls:'navy',when:'Starts Jan 1, 2027',what:'2027 measure specifications (draft)',sub:'Calendar-year periods, two-diagnosis denominator, 4-month lock. CGM now needs two 95251 claims.',h:'#/m/cgm-endo/def'},
-    {cls:'',when:'Released · Nov 13, 2026',what:'Final 2025–26 uACR and CGM reports',sub:'The PDF reports are the official result, with four denominator adjustments.',h:'#/m/uacr-pcp/reports'},
-    {cls:'amber',when:'Next · Late Dec → Jan 2027',what:'Backfill update, then adjudication',sub:'Practices below the top tier can submit evidence of missing uACR tests.',h:'#/article/2027-changes'},
-    {cls:'',when:'Next report · early Mar 2027',what:'2027 baseline and goal reports',sub:'From the February refresh (data through Dec 31, 2026). The dashboard switches in March.',h:'#/reports'},
+    {when:'Jan 1, 2027',what:'2027 measure rules start (draft)',h:'#/article/2027-changes',who:'all'},
+    {when:'Nov 13, 2026',what:'Final 2025–26 reports are out',h:'#/m/uacr-pcp/reports',who:'all'},
+    {when:'Early 2027',what:'Next report: 2027 baselines and goals',h:'#/reports',who:'all'},
   ];
-  const cards=Object.entries(MEASURES).map(([id,m])=>[id,V(m)]).filter(([id,m])=>homeFilter==='all'||m.spec===homeFilter||(homeFilter==='po'&&m.usedIn.some(u=>u.sc==='po-2627')));
-  $('main').innerHTML=`
-    <div class="hero">
-      <h1>Performance Measure Knowledge Base</h1>
-      <p>How each MCT2D performance measure is defined, how it's calculated, how it has changed, and how to read your progress and push reports. Written for PO leads and practice clinical champions.</p>
-      <div class="hero-meta">
-        <span><i class="ti ti-calendar"></i>Showing ${specYear==='2027'?'2027 specifications (draft)':'2025–26 specifications'}</span>
-        <span><i class="ti ti-file-description"></i>${Object.keys(MEASURES).length} measures · ${Object.keys(SCORECARDS).length} scorecard guides · ${PUBS.length} publications</span>
-        <span><i class="ti ti-user"></i>Viewing as ${role==='po'?'PO lead':'practice clinical champion'}</span>
-      </div>
-    </div>
-    <div class="body-pad">
-      <div class="sec-title"><i class="ti ti-bolt"></i>What's happening now</div>
-      <div class="now-strip">${now.map(n=>`<div class="now-card ${n.cls}" onclick="go('${n.h}')"><div class="now-when">${n.when}</div><div class="now-what">${n.what}</div><div class="now-sub">${n.sub}</div></div>`).join('')}</div>
-
-      <div class="sec-title"><i class="ti ti-file-description"></i>Measure dossiers</div>
-      <div class="filters">${[['all','All'],['pcp','Primary care'],['po','Counts toward PO scorecard'],['endo','Endocrinology'],['nephro','Nephrology']].map(([k,l])=>`<button class="fbtn ${homeFilter===k?'on':''}" onclick="homeFilter='${k}';renderHome()">${l}</button>`).join('')}</div>
-      <div class="doc-grid">${cards.map(([id,m])=>{const s=SPEC[m.spec];return `
+  const mine=role==='cc'?['uacr-pcp','a1c']:['uacr-pcp','a1c'];
+  const other=Object.keys(MEASURES).filter(id=>!mine.includes(id));
+  const show=homeFilter==='all'?[...mine,...other]:mine;
+  const tasks=[
+    ['ti-calculator','How is a measure counted?','Who\'s included and what counts','#/m/uacr-pcp/calc'],
+    ['ti-eyeglass-2','How do I read my report?','What the numbers and colors mean','#/m/uacr-pcp/interp'],
+    ['ti-calendar-event','When is the next report?','Dates for every report','#/reports'],
+    ['ti-history','What changed for 2027?','The changes in plain terms','#/article/2027-changes'],
+  ];
+  const mcard=id=>{const m=V(MEASURES[id]);const s=SPEC[m.spec];return `
         <div class="dcard" onclick="go('#/m/${id}')">
           <div class="dc-top"><div class="dc-ic" style="background:${s.bg};color:${s.color}"><i class="ti ${m.icon}"></i></div>
-            <div><div class="dc-kicker" style="color:${s.color}">${s.label} · ${m.cohort}</div><div class="dc-title">${m.full}</div></div></div>
-          <div class="dc-body">${m.summary}</div>
-          <div class="dc-used">${m.usedIn.filter(u=>!u.archived&&u.pts).map(u=>`<span class="chip c-gray">${u.label} · ${u.m} · ${u.pts} pts</span>`).join('')}</div>
+            <div><div class="dc-kicker" style="color:${s.color}">${s.label}</div><div class="dc-title">${m.title}</div></div></div>
+          <div class="dc-body">${PLAIN[id]||''}</div>
           <div class="dc-foot"><span class="chip ${m.status.cls}">${m.status.label}</span><i class="ti ti-arrow-right dc-arrow"></i></div>
-        </div>`;}).join('')||'<div class="empty">No measures match this filter.</div>'}</div>
+        </div>`;};
+  $('main').innerHTML=`
+    <div class="hero">
+      <h1>Performance measure knowledge base</h1>
+      <p>How each measure works, how to read your reports, and what's changed.</p>
+    </div>
+    <div class="body-pad">
+      <div class="sec-title"><i class="ti ti-help-circle"></i>What do you need?</div>
+      <div class="task-grid">${tasks.map(t=>`<button class="task" onclick="go('${t[3]}')"><i class="ti ${t[0]}"></i><span><span class="task-t">${t[1]}</span><span class="task-s">${t[2]}</span></span></button>`).join('')}</div>
 
-      <div class="sec-title"><i class="ti ti-folders"></i>Reference collections</div>
-      <div class="collections">
-        <div class="coll" onclick="go('#/scorecard/pcp-2027')"><i class="ti ti-building-community"></i><div><div class="coll-t">PCP practice scorecard 2027</div><div class="coll-s">All 7 measures, points, and deadlines</div></div></div>
-        <div class="coll" onclick="go('#/scorecard/po-2627')"><i class="ti ti-building"></i><div><div class="coll-t">PO scorecard 2026–27</div><div class="coll-s">8 measures + extra credit, gate rule, rewards</div></div></div>
-        <div class="coll" onclick="go('#/reports')"><i class="ti ti-send"></i><div><div class="coll-t">Push report calendar</div><div class="coll-s">${nextReports.length} upcoming · how to read a report</div></div></div>
-        <div class="coll" onclick="go('#/pubs')"><i class="ti ti-news"></i><div><div class="coll-t">Digests & newsletters</div><div class="coll-s">${PUBS.length} publications · measure items tagged</div></div></div>
-        <div class="coll" onclick="go('#/dashboard-faq')"><i class="ti ti-database-search"></i><div><div class="coll-t">Data & Dashboard FAQ</div><div class="coll-s">${DFAQ.length} questions · dashboard vs measure</div></div></div>
-        <div class="coll" onclick="go('#/changelog')"><i class="ti ti-history"></i><div><div class="coll-t">Change log</div><div class="coll-s">Every revision, with the reason</div></div></div>
-        <div class="coll" onclick="go('#/glossary')"><i class="ti ti-vocabulary"></i><div><div class="coll-t">Glossary & data sources</div><div class="coll-s">${GLOSSARY.length} terms</div></div></div>
-      </div>
-      ${flagHtml('tealToken')}
+      <div class="sec-title"><i class="ti ti-bell"></i>What's new</div>
+      <ul class="news">${now.map(n=>`<li><a onclick="go('${n.h}')"><span class="news-when">${n.when}</span><span class="news-what">${n.what}</span><i class="ti ti-arrow-right"></i></a></li>`).join('')}</ul>
+
+      <div class="sec-title"><i class="ti ti-file-description"></i>${homeFilter==='all'?'All measures':'Your measures'}</div>
+      <div class="doc-grid">${show.map(mcard).join('')}</div>
+      <button class="linkbtn" onclick="homeFilter='${homeFilter==='all'?'mine':'all'}';renderHome()">${homeFilter==='all'?'Show only primary care measures':'Show specialist measures ('+other.length+')'}</button>
+
+      <div class="more">More: <a onclick="go('#/scorecard/${role==='cc'?'pcp-2027':'po-2627'}')">Scorecard guide</a> · <a onclick="go('#/pubs')">Updates &amp; newsletters</a> · <a onclick="go('#/dashboard-faq')">Data &amp; Dashboard FAQ</a> · <a onclick="go('#/glossary')">Glossary</a> · <a onclick="go('#/changelog')">Change log</a> · <a href="mailto:ccteam@mct2d.org">Ask the Coordinating Center</a></div>
+      
     </div>`;
 }
 
 /* ════════ MEASURE DOSSIER ════════ */
 const TABS=[
   ['def','ti-file-text','Definition'],
-  ['calc','ti-math-function','How it\'s calculated'],
+  ['calc','ti-calculator','How it\'s calculated'],
   ['hist','ti-history','History & revisions'],
-  ['interp','ti-chart-arrows-vertical','Reading your progress'],
+  ['interp','ti-eyeglass-2','Reading your progress'],
   ['reports','ti-send','Push reports'],
 ];
 function renderMeasure(id, tab){
@@ -1530,7 +1549,7 @@ function initCalc(m){
     k.targets.forEach((_,i)=>['ct-n','ct-d','ct-g'].forEach(p=>$(p+i).addEventListener('input',()=>calcTarget(m))));
     calcTarget(m);
     if(k.po){
-      el.insertAdjacentHTML('beforeend',`<div class="calc"><div class="calc-h" style="background:var(--navy-lt);color:var(--navy);border-color:rgba(37,57,114,.2)"><i class="ti ti-building"></i>PO roll-up · A1c points (draft thresholds)</div>
+      el.insertAdjacentHTML('beforeend',`<div class="calc"><div class="calc-h" style="background:var(--navy-lt);color:var(--navy);border-color:rgba(37,57,114,.2)"><i class="ti ti-users-group"></i>PO roll-up · A1c points (draft thresholds)</div>
         <div class="calc-b"><div class="calc-in">
           <label>Practices in your PO<input id="po-n" type="number" min="1" value="12"></label>
           <label>Practices meeting target<input id="po-m" type="number" min="0" value="10"></label>
@@ -1622,7 +1641,7 @@ function tabInterp(m){
   return `
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px">
       <div class="role-switch">
-        <button class="${role==='po'?'on':''}" onclick="setRole('po')"><i class="ti ti-building"></i>For PO leads</button>
+        <button class="${role==='po'?'on':''}" onclick="setRole('po')"><i class="ti ti-users-group"></i>For PO leads</button>
         <button class="${role==='cc'?'on':''}" onclick="setRole('cc')"><i class="ti ti-stethoscope"></i>For practice champions</button>
       </div>
     </div>
@@ -1747,9 +1766,9 @@ function renderReportsHub(){
   const upcoming=all.filter(r=>!isPast(r.when)).sort((a,b)=>d(a.when)-d(b.when));
   const extra=all.filter(r=>!months.some(mo=>key(mo)===r.when));
   $('main').innerHTML=`
-    <div class="dh"><div class="crumb"><a onclick="go('#/')"><i class="ti ti-books"></i> Knowledge base</a><i class="ti ti-chevron-right"></i><span>Push report calendar</span></div>
-      <div class="dh-row"><div class="dh-ic" style="background:var(--navy-lt);color:var(--navy)"><i class="ti ti-send"></i></div>
-      <div class="dh-text"><div class="dh-kicker" style="color:var(--navy)">All measures</div><div class="dh-title">Push report calendar</div>
+    <div class="dh"><div class="crumb"><a onclick="go('#/')"><i class="ti ti-books"></i> Knowledge base</a><i class="ti ti-chevron-right"></i><span>Report calendar</span></div>
+      <div class="dh-row"><div class="dh-ic" style="background:var(--navy-lt);color:var(--navy)"><i class="ti ti-calendar-event"></i></div>
+      <div class="dh-text"><div class="dh-kicker" style="color:var(--navy)">All measures</div><div class="dh-title">Report calendar</div>
       <div class="dh-sub">When each scheduled performance report goes out, what data it covers, and which report sets your points.</div></div></div>
       <div style="height:18px"></div></div>
     <div class="body-pad" style="max-width:1100px">
@@ -1800,7 +1819,7 @@ function renderGlossary(){
   $('main').innerHTML=`
     <div class="dh"><div class="crumb"><a onclick="go('#/')"><i class="ti ti-books"></i> Knowledge base</a><i class="ti ti-chevron-right"></i><span>Glossary</span></div>
       <div class="dh-row"><div class="dh-ic" style="background:var(--navy-lt);color:var(--navy)"><i class="ti ti-vocabulary"></i></div>
-      <div class="dh-text"><div class="dh-title">Glossary & data sources</div><div class="dh-sub">Terms used across measure documents and push reports.</div></div></div><div style="height:18px"></div></div>
+      <div class="dh-text"><div class="dh-title">Glossary</div><div class="dh-sub">Terms used across measure documents and push reports.</div></div></div><div style="height:18px"></div></div>
     <div class="body-pad" style="max-width:900px"><dl class="gl">${GLOSSARY.map(([t,dd])=>`<dt id="g-${t.replace(/\W+/g,'-').toLowerCase()}">${t}</dt><dd>${dd}</dd>`).join('')}</dl></div>`;
 }
 
@@ -1933,7 +1952,7 @@ function searchIndex(){
   Object.entries(SCORECARDS).forEach(([id,sc])=>idx.push({t:sc.title,s:'Scorecard guide',h:`#/scorecard/${id}`,ic:sc.icon,c:SPEC[sc.spec],text:(sc.title+' '+sc.rows.map(r=>r[1]).join(' ')).toLowerCase()}));
   GLOSSARY.forEach(([t,dd])=>idx.push({t,s:'Glossary',h:'#/glossary',ic:'ti-vocabulary',c:SPEC.po,text:(t+' '+dd).toLowerCase()}));
   idx.push({t:'Where to find PO and practice reports',s:'Admin Portal · who can see what',h:'#/reports',ic:'ti-folder-open',c:SPEC.po,text:'where find reports progress report pdf po reports practice reports admin portal access clinical champion po admin'});
-  idx.push({t:'Push report calendar',s:'All measures',h:'#/reports',ic:'ti-send',c:SPEC.po,text:'push report calendar schedule baseline progress final'});
+  idx.push({t:'Report calendar',s:'All measures',h:'#/reports',ic:'ti-calendar-event',c:SPEC.po,text:'push report calendar schedule baseline progress final'});
   PUBS.forEach(p=>{
     idx.push({t:p.title,s:`${KIND[p.kind][0]} · ${p.label}`,h:`#/pubs/${p.id}`,ic:'ti-news',c:SPEC.po,text:(p.title+' '+p.blurb+' digest newsletter po call '+p.label).toLowerCase()});
     p.items.forEach(it=>idx.push({t:it.h,s:`${p.label} ${KIND[p.kind][1]}`,h:`#/pubs/${p.id}`,ic:'ti-news',c:SPEC.po,text:(it.h+' '+it.b).toLowerCase()}));
@@ -1948,8 +1967,8 @@ function searchIndex(){
       const add=(k,label,ic,txt)=>idx.push({t:`${m.title} — ${label}`,s:`${sp} · ${yl}`,h:`#/m/${id}/${k}`,ic,c:SPEC[m.spec],deep:true,yr,
         text:(m.title+' '+label+' '+strip(txt)).toLowerCase()});
       add('def','Definition','ti-file-text',m.def.rows.map(r=>r[0]+' '+r[1]).join(' ')+' '+m.def.callouts.map(c=>c.t+' '+c.b).join(' ')+' '+m.glance.map(g=>g.join(' ')).join(' ')+' '+(m.changes||[]).join(' ')+' definition denominator numerator eligible exclusion');
-      add('calc','How it\'s calculated','ti-math-function',m.calc.steps.map(x=>x.join(' ')).join(' ')+' '+m.calc.formula+' '+m.calc.tiers.map(t=>t.cap+' '+t.rows.map(r=>r.join(' ')).join(' ')).join(' ')+' calculator calculate calculation points score goal formula');
-      add('interp','Reading your progress','ti-chart-arrows-vertical',['po','cc'].map(r=>{const x=m.interp[r];return x.headline+' '+x.look.join(' ')+' '+x.act.join(' ')+' '+Object.values(x.onTrack).join(' ')+' '+(x.tip||'');}).join(' ')+' progress on track interpret');
+      add('calc','How it\'s calculated','ti-calculator',m.calc.steps.map(x=>x.join(' ')).join(' ')+' '+m.calc.formula+' '+m.calc.tiers.map(t=>t.cap+' '+t.rows.map(r=>r.join(' ')).join(' ')).join(' ')+' calculator calculate calculation points score goal formula');
+      add('interp','Reading your progress','ti-eyeglass-2',['po','cc'].map(r=>{const x=m.interp[r];return x.headline+' '+x.look.join(' ')+' '+x.act.join(' ')+' '+Object.values(x.onTrack).join(' ')+' '+(x.tip||'');}).join(' ')+' progress on track interpret');
       add('reports','Push reports','ti-send',m0.reports.map(r=>r.name+' '+r.label+' '+r.through+' '+(r.note||'')).join(' ')+' push progress report reports where find practice reports po reports schedule');
       if(yr==='2025-26') add('hist','History & revisions','ti-history',m0.hist.map(h=>h.label+' '+h.title+' '+(h.detail||'')+' '+(h.why||'')).join(' ')+' history revisions changes version');
     });
