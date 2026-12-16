@@ -1358,7 +1358,7 @@ function renderSidebar(active){
     <div class="sb-lbl">Related</div>
     <a class="sb-item" href="https://portal.mct2d.org" target="_blank" rel="noopener"><i class="ti ti-layout-dashboard"></i>Admin Portal home</a>
     ${role==='po'?`<a class="sb-item" href="https://portal.mct2d.org/po-reports/" target="_blank" rel="noopener"><i class="ti ti-file-analytics"></i>PO reports</a>`:''}
-    <a class="sb-item" href="https://portal.mct2d.org/po-reports/practice-reports" target="_blank" rel="noopener"><i class="ti ti-file-analytics"></i>Practice reports</a>
+    <a class="sb-item" href="https://noa-kim.github.io/admin-portal-prototype/public/practice_reports_prototype.html${role==='po'?'#po16':'#cc1'}" target="_blank" rel="noopener"><i class="ti ti-file-analytics"></i>Practice reports</a>
     <a class="sb-item" href="https://michmed.org/yOwg6" target="_blank" rel="noopener"><i class="ti ti-chart-bar"></i>Patient Data Dashboard</a>
     <a class="sb-item" href="mailto:ccteam@mct2d.org"><i class="ti ti-mail"></i>Ask the Coordinating Center</a>`;
 }
@@ -1738,10 +1738,10 @@ function setHs(n){ hsActive=n; document.querySelectorAll('.hs').forEach((e,i)=>e
 /* ════════ WHERE REPORTS LIVE ════════ */
 const REPORT_LOC = {
   po:{label:'PO reports', url:'https://portal.mct2d.org/po-reports/', path:'portal.mct2d.org/po-reports/'},
-  practice:{label:'Practice reports', url:'https://portal.mct2d.org/po-reports/practice-reports', path:'portal.mct2d.org/po-reports/practice-reports'},
+  practice:{label:'Practice reports', url:'https://noa-kim.github.io/admin-portal-prototype/public/practice_reports_prototype.html', path:'portal.mct2d.org/po-reports/practice-reports'},
 };
 function reportWhereHtml(){
-  const link=r=>`<a class="btn" href="${r.url}" target="_blank" rel="noopener"><i class="ti ti-external-link"></i>${r.label}</a>`;
+  const link=r=>`<a class="btn" href="${r.url}${r===REPORT_LOC.practice?(role==='po'?'#po16':'#cc1'):''}" target="_blank" rel="noopener"><i class="ti ti-external-link"></i>${r.label}</a>`;
   const body = role==='po'
     ? `As a <b>PO admin</b> you can see <b>all</b> reports: the PO-level report and every practice\'s report. Use <b>PO reports</b> for the PO roll-up and <b>Practice reports</b> to open any practice.`
     : `As a <b>clinical champion</b> you can see the practice reports for <b>the practices assigned to you</b>. PO-level reports and other practices\' reports are visible to your PO admin.`;
